@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="모노 트리거 개인정보처리방침 · Mono Trigger Privacy Policy">
+  <title>개인정보처리방침 · Privacy Policy | Mono Trigger</title>
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="./" lang="en"><img src="logo.png" alt="" width="32" height="32">Mono Trigger</a>
+    <nav class="languages" aria-label="언어 / Language">
+      <a href="#ko" lang="ko">한국어</a>
+      <a href="#en" lang="en">English</a>
+    </nav>
+  </header>
+  <main>
+    <div class="locale wrap" id="en" lang="en" tabindex="-1">
+      <article class="document">
+        <h1>Privacy Policy</h1>
+        <p class="date">Effective <time datetime="2026-12-10">December 10, 2026</time></p>
+        <p>This policy describes how the Mono Trigger Windows app and this website handle data. You can use local tasks, notes, and file organization without connecting a Google account or an AI provider.</p>
+
+        <section>
+          <h2>Data stored on your PC</h2>
+          <p>The app stores tasks, activity records, and links to work folders in a local SQLite database. It keeps notes and attachments in local folders, with app settings, caches, diagnostic logs, and recovery copies stored on your PC. The Windows app protects saved API keys, OAuth client secrets, and refresh tokens with Windows Data Protection API (DPAPI) under your Windows user account. App lock controls access to the interface. The database and work files are ordinary local files.</p>
+        </section>
+
+        <section>
+          <h2>Google OAuth and Drive access</h2>
+          <p>Connecting Drive opens Google’s sign-in and consent page in your default browser. The desktop app receives the authorization code on the same PC and exchanges it with Google over HTTPS using PKCE. You enter your Google password on Google’s page. The app keeps the access token in memory and saves the refresh token locally so sync and backups can continue while the app is running. The app reads the account email from the Drive API and saves it locally to identify the connected account.</p>
+          <p>The app requests <code>https://www.googleapis.com/auth/drive.file</code>. This permission limits access to files and folders created by the app or made available to it. The app reads file identifiers, names, parent folders, timestamps, sizes, checksums, and change records to perform these features:</p>
+          <ul>
+            <li><strong>Note sync.</strong> A linked local vault and its Drive folder exchange file contents and changes in both directions, including notes, templates, and attachments inside the synced folder. Deletions can sync as well.</li>
+            <li><strong>Database backup and restore.</strong> When Google Drive is the backup destination, the app uploads a SQLite snapshot and a settings summary to the “Mono Trigger 백업” folder in your Drive, under your PC’s name. A backup can include task records, paths to work folders, and portable settings. The summary can include your Todoist account email and ID if Todoist is connected. The app downloads the selected backup when you restore it. The first Google connection can turn on daily backups if you have no backup destination, Supabase backup connection, or existing Drive backups. You can change this in the app’s backup settings.</li>
+          </ul>
+          <p>Drive requests go directly from the app to Google. This website receives neither tokens nor Drive contents. Mono Trigger does not sell Google user data, use it for advertising, or use Google Workspace APIs to train general-purpose AI models. Google’s policy governs the use and transfer of Google API data, including the Limited Use requirements where applicable. <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a></p>
+        </section>
+
+        <section>
+          <h2>Optional external AI processing</h2>
+          <p>When you request AI features such as work-message analysis, note organization, archive suggestions, or chat, the app sends the text needed for that request to your configured provider. The provider may be the Google Gemini API, the OpenAI API, or a connected Codex or Claude Code command-line tool. Depending on the feature, a request can include selected or full Markdown note text, titles of notes you merge, conversation text, formatting instructions, examples, or archive labels and prior archive examples. The app sends text prompts rather than attached file contents.</p>
+          <p>Before sending the prompt, the app masks recognized patterns such as phone numbers, email addresses, and some identifying details on your PC. You can also mark text as sensitive with <code>[[민감: text to hide]]</code>. Automatic masking can miss information. The original stays in your local data when you save it.</p>
+          <p>Drive sync and backup do not call AI. If you select a Drive-synced note for AI organization, its locally available text can be included in the request after masking, just like other note text. Your AI provider handles the request under the terms and data settings for your account. Depending on the applicable Gemini terms, unpaid Gemini API use can allow Google to use inputs and outputs to improve its services and machine learning technology. Keep confidential or personal material out of AI requests. <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a> · <a href="https://platform.openai.com/docs/guides/your-data">OpenAI API data controls</a></p>
+        </section>
+
+        <section>
+          <h2>Other connections and website visits</h2>
+          <p>If you choose Todoist as your task backend, task and project data are exchanged with Todoist. If you configure Supabase, the features you enable can store database backups, note sync data, or task-detail images in your Supabase project.</p>
+          <p>This website has no forms, analytics scripts, or cookies set by Mono Trigger. GitHub Pages logs visitor IP addresses for security. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages data collection</a></p>
+        </section>
+
+        <section>
+          <h2>Retention, removal, and questions</h2>
+          <p>Local files and saved data remain on your PC until you remove them or the app rotates them under its backup or log retention settings. To stop Drive sync for a vault, unlink it in the app. Signing out of Google in the app clears the active saved refresh token and account email and requests revocation from Google. You can also remove access directly in <a href="https://myaccount.google.com/connections">Google Account connections</a>.</p>
+          <p>Disconnecting leaves existing local files and Drive copies in place. To remove both, stop sync first and delete the applicable files and backups on each device and in Drive. Empty the relevant trash if you want to remove recoverable copies. With a backup limit set, the app moves older Drive backups to Trash when pruning. For data already sent to an optional provider, consult that provider’s retention and removal controls.</p>
+          <p>For privacy questions or help locating and removing your data, contact the maintainer through <a href="https://github.com/MonoTrigR/monotrigger-website/issues">GitHub Issues</a>. Issues are public. Leave out account identifiers, files, and credentials.</p>
+        </section>
+      </article>
+      <footer class="site-footer"><a href="./#en">Home</a><a href="terms.html#en">Terms of Service</a></footer>
+    </div>
+    <div class="locale wrap" id="ko" lang="ko" tabindex="-1">
+      <article class="document">
+        <h1>개인정보처리방침</h1>
+        <p class="date">시행일 <time datetime="2026-12-10">2026년 12월 10일</time></p>
+        <p>이 방침은 모노 트리거 Windows 앱과 이 웹사이트의 데이터 처리 방식을 설명합니다. Google 계정이나 AI 서비스에 연결하지 않아도 로컬 할 일, 노트, 파일 정리 기능을 사용할 수 있습니다.</p>
+
+        <section>
+          <h2>내 PC에 저장하는 데이터</h2>
+          <p>앱은 할 일, 활동 기록, 업무 폴더 연결 정보를 이 PC의 SQLite 데이터베이스에 저장합니다. 노트와 첨부파일은 로컬 폴더에 저장하며 앱 설정, 캐시, 진단 로그, 복구용 사본도 이 PC에 보관합니다. Windows 앱은 저장한 API 키, OAuth 클라이언트 보안 비밀번호, 갱신 토큰을 현재 Windows 사용자 계정에 묶인 Windows 데이터 보호 API(DPAPI)로 보호합니다. 앱 잠금은 화면 접근을 제한합니다. 데이터베이스와 업무 파일은 일반 로컬 파일로 저장됩니다.</p>
+        </section>
+
+        <section>
+          <h2>Google OAuth와 Drive 접근</h2>
+          <p>Drive를 연결하면 기본 브라우저에서 Google 로그인 및 동의 화면이 열립니다. 데스크톱 앱은 같은 PC에서 인증 코드를 받아 PKCE를 사용해 HTTPS로 Google에 토큰을 요청합니다. Google 비밀번호는 Google 화면에서 입력합니다. 앱은 액세스 토큰을 메모리에 두고, 앱이 실행되는 동안 동기화와 백업을 계속할 수 있도록 갱신 토큰을 로컬에 저장합니다. 연결한 계정을 표시하기 위해 Drive API에서 계정 이메일을 읽어 로컬에 저장합니다.</p>
+          <p>앱은 <code>https://www.googleapis.com/auth/drive.file</code> 권한을 요청합니다. 이 권한은 앱이 만들었거나 앱에 접근을 허용한 파일과 폴더로 범위를 제한합니다. 앱은 다음 기능에 필요한 파일 ID, 이름, 상위 폴더, 시각, 크기, 체크섬, 변경 내역을 읽습니다.</p>
+          <ul>
+            <li><strong>노트 동기화.</strong> 연결된 로컬 노트 보관함과 Drive 폴더 사이에서 파일 내용과 변경 사항을 양방향으로 주고받습니다. 동기화 폴더의 노트, 서식, 첨부파일이 포함되며 삭제도 반영될 수 있습니다.</li>
+            <li><strong>데이터베이스 백업과 복원.</strong> 백업 저장소가 Google Drive이면 SQLite 사본과 설정 요약을 Drive의 ‘Mono Trigger 백업’ 폴더 안 PC 이름별 폴더에 올립니다. 할 일 기록, 업무 폴더 경로, 다른 PC로 옮길 수 있는 설정이 포함될 수 있습니다. Todoist를 연결한 경우 설정 요약에 Todoist 계정 이메일과 ID가 포함될 수 있습니다. 복원할 때는 선택한 백업을 내려받습니다. 처음 Google을 연결할 때 지정한 백업 저장소, Supabase 백업 연결, 기존 Drive 백업이 모두 없으면 매일 백업이 켜질 수 있습니다. 앱의 백업 설정에서 변경할 수 있습니다.</li>
+          </ul>
+          <p>Drive 요청은 앱에서 Google로 직접 전달됩니다. 이 웹사이트는 인증 토큰이나 Drive 파일 내용을 받지 않습니다. 모노 트리거는 Google 사용자 데이터를 판매하거나 광고에 이용하지 않으며, Google Workspace API를 범용 AI 모델 학습에 사용하지 않습니다. Google API 데이터의 사용과 전송에는 적용 대상인 제한적 사용 요건을 포함해 Google의 정책이 적용됩니다. <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 서비스 사용자 데이터 정책</a></p>
+        </section>
+
+        <section>
+          <h2>선택 기능의 외부 AI 전송</h2>
+          <p>업무 메시지 분석, 노트 정리, 보관 위치 추천, 대화 등 AI 기능을 요청하면 앱은 처리에 필요한 텍스트를 설정한 공급자에 보냅니다. Google Gemini API 또는 OpenAI API로 직접 보내거나, 연결한 Codex 또는 Claude Code 명령줄 도구를 사용합니다. 기능에 따라 선택한 구간이나 전체 Markdown 노트 본문, 합쳐 정리할 노트 제목, 대화 메시지, 서식 지침과 예시, 보관 위치 이름과 과거 보관 사례가 프롬프트에 들어갈 수 있습니다. AI에는 첨부파일 본문을 보내지 않고 텍스트 프롬프트를 보냅니다.</p>
+          <p>앱은 전송 전에 전화번호, 이메일 주소, 일부 식별 정보처럼 감지한 패턴을 이 PC에서 가립니다. 직접 가릴 텍스트는 <code>[[민감: 가릴 내용]]</code>으로 표시할 수 있습니다. 자동 가림에서 놓치는 정보가 있을 수 있습니다. 원문을 저장하면 로컬 데이터에 그대로 남습니다.</p>
+          <p>Drive 동기화와 백업은 AI를 호출하지 않습니다. 동기화한 노트를 AI 정리 대상으로 선택하면 다른 노트와 마찬가지로 이 PC의 노트 텍스트가 가림 처리 후 AI 요청에 포함될 수 있습니다. 전송된 데이터에는 AI 공급자의 약관과 계정 데이터 설정이 적용됩니다. 적용되는 Gemini 약관에 따라 무료 Gemini API의 입력과 응답이 Google 서비스 및 머신러닝 기술 개선에 사용될 수 있습니다. 기밀이나 개인정보가 담긴 자료는 AI 요청에서 빼 주세요. <a href="https://ai.google.dev/gemini-api/terms">Gemini API 약관</a> · <a href="https://platform.openai.com/docs/guides/your-data">OpenAI API 데이터 관리</a></p>
+        </section>
+
+        <section>
+          <h2>기타 연결과 웹사이트 방문</h2>
+          <p>할 일 저장소로 Todoist를 선택하면 할 일과 프로젝트 데이터를 Todoist와 주고받습니다. Supabase를 연결하면 켠 기능에 따라 데이터베이스 백업, 노트 동기화 데이터 또는 할 일 상세 이미지를 사용자의 Supabase 프로젝트에 저장할 수 있습니다.</p>
+          <p>이 웹사이트에는 입력 양식, 분석 스크립트, 모노 트리거가 설정하는 쿠키가 없습니다. GitHub Pages는 보안을 위해 방문자의 IP 주소를 기록합니다. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages 데이터 수집 안내</a></p>
+        </section>
+
+        <section>
+          <h2>보관, 삭제 및 문의</h2>
+          <p>로컬 파일과 저장한 데이터는 직접 지우거나 앱이 백업·로그 보관 설정에 따라 정리할 때까지 PC에 남습니다. 노트 보관함의 Drive 동기화를 멈추려면 앱에서 해당 보관함의 연결을 해제하세요. 앱에서 Google 로그아웃을 하면 현재 저장된 갱신 토큰과 계정 이메일을 지우고 Google에 권한 철회를 요청합니다. <a href="https://myaccount.google.com/connections">Google 계정의 연결 관리</a>에서 직접 권한을 철회할 수도 있습니다.</p>
+          <p>연결을 해제해도 로컬 파일과 Drive 사본은 각각 남습니다. 둘 다 지우려면 먼저 동기화를 멈춘 뒤 각 PC와 Drive에서 해당 파일과 백업을 삭제하세요. 복구 가능한 사본도 지우려면 각 휴지통을 비우세요. 백업 보관 개수를 설정하면 앱이 오래된 Drive 백업을 Drive 휴지통으로 옮깁니다. 이미 선택한 외부 서비스에 전송된 데이터는 해당 서비스의 보관 및 삭제 설정을 확인하세요.</p>
+          <p>개인정보 처리나 데이터 삭제에 관한 도움이 필요하면 <a href="https://github.com/MonoTrigR/monotrigger-website/issues">GitHub 이슈</a>에서 운영자에게 문의할 수 있습니다. 이슈는 공개되므로 계정 식별 정보, 파일, 인증 정보는 올리지 마세요.</p>
+        </section>
+      </article>
+      <footer class="site-footer"><a href="./">홈</a><a href="terms.html">서비스 이용약관</a></footer>
+    </div>
+  </main>
+</body>
+</html>
